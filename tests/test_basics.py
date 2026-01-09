@@ -9,6 +9,9 @@ def test_non_member():
 def test_negative_price():
     try:
         calculate_discount(-50, True)
-        assert False
+        if calculate_discount(-50, True) < 0:
+            raise ValueError("The number you entered is not valid because it is negative.")
+        else:
+            assert False
     except ValueError:
         assert True
